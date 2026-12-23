@@ -1,0 +1,11 @@
+codigo,descripcion,atenciones,egresos
+J00X,RINOFARINGITIS AGUDA [RESFRIADO COMUN],218,0
+J039,"Amigdalitis aguda, no especificada",139,2
+N390,"Infección de vías urinarias, sitio no especificado",89,49
+J029,"Faringitis aguda, no especificada",78,1
+R509,"Fiebre, no especificada",61,1
+R104,Otros dolores abdominales y los no especificados,55,3
+A09X,DIARREA Y GASTROENTERITIS DE PRESUNTO ORIGEN INFECCIOSO,52,0
+A090,Otras gastroenteritis y colitis de origen infeccioso,48,20
+A099,Gastroenteritis y colitis de origen no especificado,47,22
+R51X,CEFALEA,39,0

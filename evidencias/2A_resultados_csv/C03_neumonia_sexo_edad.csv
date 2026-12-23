@@ -1,0 +1,13 @@
+sexo,grupoEdad,egresos
+HOMBRE,Menor de 1 año,6
+HOMBRE,1 a 4 años,19
+HOMBRE,5 a 14 años,4
+HOMBRE,15 a 44 años,2
+HOMBRE,45 a 64 años,1
+HOMBRE,65 años o más,16
+MUJER,Menor de 1 año,7
+MUJER,1 a 4 años,17
+MUJER,5 a 14 años,4
+MUJER,15 a 44 años,4
+MUJER,45 a 64 años,4
+MUJER,65 años o más,20

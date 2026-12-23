@@ -1,0 +1,5 @@
+areaResidencia,areaHospital,egresos
+Urbana,Urbana,2111
+Rural,Urbana,402
+Rural,Rural,48
+Urbana,Rural,31

@@ -1,0 +1,17 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C13. Establecimientos, cantones y atenciones por zona.
+
+select ?zona
+       (count(distinct ?centro) as ?establecimientos)
+       (count(distinct ?canton) as ?cantones)
+       (count(?atencion) as ?atenciones)
+where {
+    ?centro ex:zona ?zona .
+    ?centro ex:registraAtencion ?atencion .
+
+    ?parroquia ex:ubicaEstablecimiento ?centro .
+    ?canton ex:contieneTerritorio ?parroquia .
+}
+group by ?zona
+order by ?zona

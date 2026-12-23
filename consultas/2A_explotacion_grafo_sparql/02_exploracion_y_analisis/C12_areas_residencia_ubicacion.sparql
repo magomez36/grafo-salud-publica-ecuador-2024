@@ -1,0 +1,16 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C12. Áreas de residencia y ubicación hospitalaria
+
+select ?areaResidencia ?areaHospital
+(count(distinct ?egreso) as ?egresos)
+where {
+    ?egreso a ex:EgresoHospitalario ;
+            ex:areaResidencia ?areaResidencia ;
+            ex:areaUbicacion ?areaHospital ;
+            ex:tienePeriodoEgreso ?periodo .
+
+    ?periodo ex:anio 2024 .
+}
+group by ?areaResidencia ?areaHospital
+order by desc(?egresos) ?areaResidencia ?areaHospital

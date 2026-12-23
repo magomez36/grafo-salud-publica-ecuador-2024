@@ -1,0 +1,17 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C02. Duración promedio de estancia hospitalaria por provincia.
+
+select ?provincia
+       (count(?egreso) as ?egresos)
+       (avg(?dias) as ?promedioDias)
+where {
+    ?egreso ex:diasEstada ?dias .
+    ?egreso ex:ocurreEnTerritorio ?parroquia .
+
+    ?canton ex:contieneTerritorio ?parroquia .
+    ?prov ex:contieneTerritorio ?canton .
+    ?prov ex:nombre ?provincia .
+}
+group by ?provincia
+order by desc(?promedioDias) ?provincia

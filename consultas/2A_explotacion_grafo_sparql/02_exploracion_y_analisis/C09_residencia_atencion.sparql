@@ -1,0 +1,20 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C09. Atenciones fuera de la provincia de residencia.
+
+select ?provinciaAtencion
+       (count(?atencion) as ?atenciones)
+where {
+    ?atencion ex:registraResidenciaEmergencia ?residencia .
+
+    ?centro ex:registraAtencion ?atencion .
+    ?parroquia ex:ubicaEstablecimiento ?centro .
+
+    ?canton ex:contieneTerritorio ?parroquia .
+    ?prov ex:contieneTerritorio ?canton .
+    ?prov ex:nombre ?provinciaAtencion .
+
+    filter(?prov != ?residencia)
+}
+group by ?provinciaAtencion
+order by desc(?atenciones) ?provinciaAtencion

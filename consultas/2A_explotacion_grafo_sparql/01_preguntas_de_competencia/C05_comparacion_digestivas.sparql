@@ -1,0 +1,30 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C05. Comparación de enfermedades digestivas por provincia.
+
+select ?provincia
+       (count(?atencion) as ?atenciones)
+       (count(?egreso) as ?egresos)
+       (count(?atencion) - count(?egreso) as ?diferencia)
+where {
+    {
+        ?parroquia ex:ubicaEstablecimiento ?centro .
+        ?centro ex:registraAtencion ?atencion .
+        ?atencion ex:tieneDiagnosticoEmergencia ?diagnostico .
+    }
+    union
+    {
+        ?egreso ex:ocurreEnTerritorio ?parroquia .
+        ?egreso ex:tieneDiagnosticoEgreso ?diagnostico .
+    }
+
+    ?canton ex:contieneTerritorio ?parroquia .
+    ?prov ex:contieneTerritorio ?canton .
+    ?prov ex:nombre ?provincia .
+
+    ?diagnostico ex:codigoCIE10_3 ?codigo .
+
+    filter(?codigo >= "K00" && ?codigo <= "K93")
+}
+group by ?provincia
+order by desc(?atenciones) ?provincia

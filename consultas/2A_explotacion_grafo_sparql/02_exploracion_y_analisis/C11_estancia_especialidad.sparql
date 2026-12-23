@@ -1,0 +1,18 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C11. Estancia hospitalaria promedio por especialidad
+
+select ?especialidad
+(count(?egreso) as ?egresos)
+(round(avg(?dias) * 100) / 100 as ?promedioDias)
+where {
+    ?egreso a ex:EgresoHospitalario ;
+            ex:especialidadEgreso ?especialidad ;
+            ex:diasEstada ?dias ;
+            ex:tienePeriodoEgreso ?periodo .
+
+    ?periodo ex:anio 2024 .
+}
+group by ?especialidad
+having(count(?egreso) >= 30)
+order by desc(avg(?dias)) ?especialidad

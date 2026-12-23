@@ -1,0 +1,22 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C01. Diez diagnósticos con mayor número de egresos hospitalarios
+
+select ?codigo ?descripcion
+(count(distinct ?egreso) as ?egresos)
+where {
+    ?egreso a ex:EgresoHospitalario ;
+            ex:tieneDiagnosticoEgreso ?diagnostico ;
+            ex:tienePeriodoEgreso ?periodo .
+
+    ?periodo ex:anio 2024 .
+
+    ?diagnostico ex:codigoCIE10 ?codigo .
+
+    optional {
+        ?diagnostico ex:descripcion ?descripcion .
+    }
+}
+group by ?codigo ?descripcion
+order by desc(?egresos) ?codigo
+limit 10

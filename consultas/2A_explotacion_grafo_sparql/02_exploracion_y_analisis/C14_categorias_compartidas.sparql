@@ -1,0 +1,21 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C14. Categorías diagnósticas compartidas entre ambas fuentes.
+
+select ?categoria
+       (count(?atencion) as ?atenciones)
+       (count(?egreso) as ?egresos)
+where {
+    {
+        ?atencion ex:tieneDiagnosticoEmergencia ?diagnostico .
+    }
+    union
+    {
+        ?egreso ex:tieneDiagnosticoEgreso ?diagnostico .
+    }
+
+    ?diagnostico ex:codigoCIE10_3 ?categoria .
+}
+group by ?categoria
+having (count(?atencion) >= 10 && count(?egreso) >= 10)
+order by desc(?atenciones) ?categoria

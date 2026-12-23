@@ -1,0 +1,25 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C07. Diagnósticos frecuentes en emergencias y egresos.
+
+select ?codigo ?descripcion
+       (count(?atencion) as ?atenciones)
+       (count(?egreso) as ?egresos)
+where {
+    {
+        ?atencion ex:tieneDiagnosticoEmergencia ?diagnostico .
+    }
+    union
+    {
+        ?egreso ex:tieneDiagnosticoEgreso ?diagnostico .
+    }
+
+    ?diagnostico ex:codigoCIE10 ?codigo .
+
+    optional {
+        ?diagnostico ex:descripcion ?descripcion .
+    }
+}
+group by ?codigo ?descripcion
+order by desc(?atenciones) ?codigo
+limit 10

@@ -1,0 +1,16 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C06. Evolución mensual de las atenciones de emergencia
+
+select ?mes ?nombreMes
+(count(distinct ?atencion) as ?atenciones)
+where {
+    ?atencion a ex:AtencionEmergencia ;
+              ex:tienePeriodoEmergencia ?periodo .
+
+    ?periodo ex:anio 2024 ;
+             ex:mesNumero ?mes ;
+             ex:nombreMes ?nombreMes .
+}
+group by ?mes ?nombreMes
+order by ?mes

@@ -1,0 +1,38 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C08. Enfermedades respiratorias por provincia y mes.
+
+select ?provincia ?mes ?nombreMes
+       (count(?atencion) as ?atenciones)
+       (count(?egreso) as ?egresos)
+where {
+    ?prov ex:nivelTerritorial "Provincia" .
+    ?prov ex:nombre ?provincia .
+
+    ?periodo ex:mesNumero ?mes .
+    ?periodo ex:nombreMes ?nombreMes .
+
+    optional {
+        {
+            ?parroquia ex:ubicaEstablecimiento ?centro .
+            ?centro ex:registraAtencion ?atencion .
+            ?atencion ex:tienePeriodoEmergencia ?periodo .
+            ?atencion ex:tieneDiagnosticoEmergencia ?diagnostico .
+        }
+        union
+        {
+            ?egreso ex:ocurreEnTerritorio ?parroquia .
+            ?egreso ex:tienePeriodoEgreso ?periodo .
+            ?egreso ex:tieneDiagnosticoEgreso ?diagnostico .
+        }
+
+        ?canton ex:contieneTerritorio ?parroquia .
+        ?prov ex:contieneTerritorio ?canton .
+
+        ?diagnostico ex:codigoCIE10_3 ?codigo .
+
+        filter(?codigo >= "J00" && ?codigo <= "J99")
+    }
+}
+group by ?provincia ?mes ?nombreMes
+order by ?provincia ?mes

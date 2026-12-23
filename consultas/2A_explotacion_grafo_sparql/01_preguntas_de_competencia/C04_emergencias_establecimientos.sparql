@@ -1,0 +1,26 @@
+PREFIX ex: <https://example.org/salud-ecuador/>
+
+# C04. Establecimientos con mayor número de emergencias
+
+select ?unicodigo ?establecimiento ?canton ?provincia
+(count(distinct ?atencion) as ?atenciones)
+where {
+    ?centro a ex:EstablecimientoSalud ;
+            ex:unicodigo ?unicodigo ;
+            ex:nombreEstablecimiento ?establecimiento ;
+            ex:registraAtencion ?atencion .
+
+    ?atencion ex:tienePeriodoEmergencia ?periodo .
+
+    ?periodo ex:anio 2024 .
+
+    ?parroquia ex:ubicaEstablecimiento ?centro .
+
+    ?cant ex:contieneTerritorio ?parroquia ;
+          ex:nombre ?canton .
+
+    ?prov ex:contieneTerritorio ?cant ;
+          ex:nombre ?provincia .
+}
+group by ?unicodigo ?establecimiento ?canton ?provincia
+order by desc(?atenciones) ?establecimiento ?unicodigo
